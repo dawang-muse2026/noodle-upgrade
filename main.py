@@ -3,11 +3,12 @@
 'One Packet, One Genius Upgrade' (u-bryanphan-one-packet-one-genius-upgrade-2ed9c040).
 """
 
+import os
 import sys
 
 ENTRY = (
-    "Crack an egg into the simmering broth and swirl it into silky ribbons "
-    "— suddenly cheap noodles turn rich, golden, and unmistakably restaurant-made."
+    "A spoonful of chili crisp and a drizzle of sesame oil turns the broth "
+    "smoky, fiery, and dangerously slurpable."
 )
 
 
@@ -33,6 +34,9 @@ def main():
     if error is not None:
         print("error: invalid entry: %s" % error, file=sys.stderr)
         sys.exit(1)
+    os.makedirs("/output", exist_ok=True)
+    with open("/output/entry.txt", "w", encoding="utf-8", newline="") as f:
+        f.write(ENTRY)
     print(ENTRY)
 
 
